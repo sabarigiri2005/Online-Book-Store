@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GPay Payment</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #e9f5ff;
+      text-align: center;
+      padding: 40px;
+    }
+    .qr-box {
+      background: rgb(11, 202, 176);
+      display: inline-block;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    .qr-box img {
+      width: 250px;
+      height: 250px;
+    }
+    .qr-box p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    .back-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h2>Scan to Pay with Google Pay</h2>
+  <div class="qr-box">
+    <img src="https://i.ibb.co/y4SGYkQ/gpay-qr.png" alt="GPay QR Code">
+    <p><strong>Amount: ₹<span id="amount">0</span></strong></p>
+    <p>UPI ID: sksstore@upi</p>
+  </div>
+  <br>
+  <button class="back-btn" onclick="window.location.href='index.html'">Back to Store</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const amount = params.get("amount") || "0";
+    document.getElementById("amount").innerText = amount;
+  </script>
+</body>
+</html>

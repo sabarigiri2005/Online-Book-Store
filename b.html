@@ -1,0 +1,98 @@
+<html>
+  <head>
+    <title>Calculator</title>
+    <style>
+      button {
+        padding: 10px 10px;
+        color: blue;
+        border-radius: 12px;
+        margin: 5px;
+        width: 50px;
+        color: red;
+      }
+
+      
+      button:hover {
+        color: black;
+        transition-duration: 500ms;
+      }
+
+      .calc {
+        margin: 10px;
+      }
+
+      .container {
+        align-items: center;
+        display: grid;
+        align-items: center;
+        background: linear-gradient(10deg, blue, green, orange);
+        padding: 20px;
+        width: fit-content;
+        border-radius: 15px;
+      }
+
+      input {
+        width: 220px;
+        color: black;
+        padding: 10px;
+        font-size: 16px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <input type="text" id="display" readonly>
+
+      <div class="calc">
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('*')">*</button>
+      </div>
+
+      <div class="calc">
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('-')">-</button>
+      </div>
+
+      <div class="calc">
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('+')">+</button>
+      </div>
+
+      <div class="calc">
+        <button onclick="clearDisplay()">del</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="appendValue('/')">/</button>
+        <button onclick="appendValue('.')">.</button>
+      </div>
+    </div>
+
+    <script>
+      const display = document.getElementById("display");
+
+      function appendValue(value) {
+        display.value += value;
+      }
+
+      function clearDisplay() {
+        display.value = '';
+      }
+
+      function calculate() {
+        try {
+          display.value = eval(display.value);
+        } catch (e) {
+          display.value = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>

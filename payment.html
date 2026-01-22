@@ -1,0 +1,38 @@
+<!-- payment.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Options - SKS Book Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Choose a Payment Method</h1>
+  </header>
+  <main class="payment-options">
+    <h2>Complete Your Purchase</h2>
+    <p>Total Amount: ₹<span id="total-amount">0</span></p>
+    
+    <div class="methods">
+      <button onclick="alert('Order Placed! Cash on Delivery selected.')">💵 Cash on Delivery</button>
+      
+      <button onclick="alert('Redirecting to PhonePe...')">📱 PhonePe</button>
+      <button onclick="alert('Redirecting to Google Pay...')">📱 GPay</button>
+      <button onclick="alert('Redirecting to Paytm...')">💳 Paytm</button>
+      
+      <div class="qr-scan">
+        <h3>📷 Scan to Pay</h3>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNXu74Wi2DP0rlMnQtCqpxAXWp3N7pVdzDpd5mditxMJIzGybVYuiOPomIMBo5NkeCZAk&usqp=CAU" alt="QR Code for Payment" width="1500" height="1500" />
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Get total amount from URL
+    const params = new URLSearchParams(window.location.search);
+    const total = params.get("amount") || "0";
+    document.getElementById("total-amount").innerText = total;
+  </script>
+</body>
+</html>

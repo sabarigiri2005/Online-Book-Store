@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title> SKS Book Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header> 
+ <img src="https://tse3.mm.bing.net/th/id/OIP.tMTNpXwclfN20MCP-El1_gHaHa?pid=Api&P=0&h=180" alt="logo" ><h1>SKS Book Store</h1>
+  <div>
+  Cart: <span id="cart-count">0</span> | Total: ₹<span id="cart-total">0</span> 
+  <button id="pay-button" onclick="handlePay()">Pay</button>
+</div>
+</header>
+  <nav class="navbar"> 
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('categories')">Categories</a>
+    <a onclick="showPage('books')">Books</a>
+    <a onclick="showPage('contact')">Contact</a>
+    <a onclick="showPage('login')">Log in</a>
+  </nav>
+  <main>
+      <section id="home-page">
+       <h2>Welcome to Our SKS BookStore</h2>
+      <p>Discover your next great read. Explore bestsellers, classics, and new releases right here!</p>
+  <div class="home-background">
+    <div class="registration-form-container">
+      <h3>Create Your Account</h3>
+      <form class="registration-form" onsubmit="handleRegister(event)">
+        <input type="text" id="
+        reg-username" placeholder="Username" required />
+        <input type="email" id="reg-email" placeholder="Email" required />
+        <input type="password" id="reg-password" placeholder="Password" required />
+        <input type="password" id="reg-confirm-password" placeholder="Confirm Password" required />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+</section>   
+<section id="books-page" class="hidden">
+      <h2>Available Books</h2>
+      <div class="book-list" id="book-list"></div>
+    </section>
+    <section id="categories-page" class="hidden">
+  <h2>Choose Your Books </h2>
+  <div class="category-list">
+    <div class="category-card">📖 10TH NOTES </div>
+    <div class="category-card">📖 11TH NOTES</div>
+    <div class="category-card">📖 12TH NOTES</div>
+    <div class="category-card">📚 TNPSC GROUP-1 NOTES</div>
+    <div class="category-card">📚 TNPSC GROUP-2 NOTES</div>
+    <div class="category-card">📚 TNPSC GROUP-3 NOTES</div>
+    <div class="category-card">📚 TNPSC GROUP-4 NOTES</div>
+    <div class="category-card">⛴ NAVY EXAM MATERIAL</div>
+    <div class="category-card">⛴ UPSC EXAM MATERIAL</div>
+    <div class="category-card">⛴ NEET EXAM MATERIAL</div>
+    </div>
+</section>
+     <section id="contact-page" class="hidden">
+  <h2>Contact Us</h2>
+  <div class="contact-container">
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent!');">
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Your Name" required />
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="you@example.com" required />
+      <label for="message">Message:</label>
+      <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div class="contact-info">
+      <h3>📍 Reach Us At</h3>
+      <p><strong>Email:</strong> santhosh@bookstore.com</p>
+      <p><strong>Phone:</strong>‪+91-9345598324‬</p>
+      <p><strong>Address:</strong> 123, SKS Book store, gothum City, karur 639006</p>
+    </div>
+  </div>
+</section>
+    <section id="login-page" class="hidden">
+      <form class="login-form" onsubmit="handleLogin(event)">
+        <label for="username">Username:</label>
+        <input type="text" id="username" required />
+        <label for="password">Password:</label>
+        <input type="password" id="password" required />
+        <button type="submit">Login</button>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<html>
+  <head>
+    <title>
+      Welcome to home
+    </title>
+  </head>
+  <body>
+    <form>
+    <input type="number" id="num1">
+    <button onclick="display("+")>+</button>
+       <button onclick="-">-</button>
+          <button onclick="sub">*</button>
+             <button onclick="div">/</button>
+             </form>
+             <p id="result">result</p>
+
+  </body>
+  <style>
+    form{
+      padding: 15px 20px;
+      color: red;
+
+      margin: 0;
+      gap: 10px;
+    }
+  </style>
+  <script>
+    let t1=document.getElementById("num1").value.trim();
+    let t2=document.getElementById("num2").value.trim();
+    let t3=document.getElementById("num3").value.trim();
+    let t4=document.getElementById("num4").value.trim();
+    let t5=document.getElementById("num5").value.trim();
+    let t6=document.getElementById("num6").value.trim();
+    let t7=document.getElementById("num7").value.trim();
+    let t8=document.getElementById("num8").value.trim();
+    let t9=document.getElementById("num9").value.trim();
+    function plus(){
+      document.getElementById("result").innerText=num1+num2+num3+num4+num5+num6+num7+num8+num9;
+    
+}
+  </script>
+</html>
